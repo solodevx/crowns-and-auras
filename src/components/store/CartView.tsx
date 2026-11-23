@@ -369,7 +369,7 @@ export default function CartView() {
           </div>
           <div className="flex justify-between">
             <dt className={tone.muted}>Delivery</dt>
-            <dd>At checkout</dd>
+            <dd>Paid to the rider</dd>
           </div>
           <div
             className={`flex items-baseline justify-between border-t pt-3 ${tone.line}`}
@@ -381,7 +381,7 @@ export default function CartView() {
           </div>
         </dl>
         <p className={`mt-2 text-xs ${tone.muted}`}>
-          The delivery fee is added at checkout, based on your area in Lagos.
+          You pay the delivery fee to the rider when your order arrives.
         </p>
 
         {blocked.length > 0 ? (

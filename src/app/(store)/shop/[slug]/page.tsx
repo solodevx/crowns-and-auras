@@ -172,8 +172,7 @@ async function ProductDetails({ params }: ProductPageProps) {
                 aria-hidden="true"
               />
               <span>
-                Delivery across Lagos. The fee depends on your area and is shown
-                at checkout.
+                Delivery across Lagos. You pay the delivery fee to the rider when your order arrives.
               </span>
             </p>
             <p className="flex items-start gap-3">

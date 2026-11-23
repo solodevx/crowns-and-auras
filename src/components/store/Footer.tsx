@@ -12,14 +12,14 @@ const promises = [
   {
     icon: Truck,
     title: "Delivery across Lagos",
-    text: "Fee shown at checkout",
+    text: "Pay the rider on arrival",
   },
   {
     icon: Landmark,
     title: "Pay by bank transfer",
     text: "Send your proof on WhatsApp",
   },
-  { icon: MessageCircle, title: "Help on WhatsApp", text: "Ask us anything" },
+  { icon: MessageCircle, title: "Help on WhatsApp", text: "9am to 6pm, we reply fast" },
 ];
 
 // A small Instagram icon drawn here, because the icon pack has dropped brand logos

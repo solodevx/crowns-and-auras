@@ -21,7 +21,7 @@ type OrderConfirmationProps = { params: Promise<{ orderNumber: string }> };
 type PayRow = {
   label: string;
   value: string; // what the customer sees
-  copy?: string; // what the Copy button copies
+  copy?: string; // what the Copy button copies (no button when missing)
   copyLabel?: string; // read out by screen readers
   large?: boolean;
 };
@@ -54,17 +54,12 @@ async function OrderDetails({ params }: OrderConfirmationProps) {
     `Hello, I have paid for order ${order.orderNumber} (${formatNaira(order.total)}). Here is my proof of payment.`,
   );
 
-  // Every line has its own Copy button. The amount is copied as plain digits,
-  // because bank apps don't accept commas or the naira sign.
+  // Only the account number, the amount and the reference have a Copy button.
+  // The amount is copied as plain digits, because bank apps don't accept
+  // commas or the naira sign.
   const payRows: PayRow[] = [
-    {
-      label: "Bank",
-      value: bankDetails.bankName,
-    },
-    {
-      label: "Account name",
-      value: bankDetails.accountName,
-    },
+    { label: "Bank", value: bankDetails.bankName },
+    { label: "Account name", value: bankDetails.accountName },
     {
       label: "Account number",
       value: bankDetails.accountNumber,
@@ -127,7 +122,8 @@ async function OrderDetails({ params }: OrderConfirmationProps) {
                   Send <strong>{formatNaira(order.total)}</strong> to the
                   account below. Paste <strong>{order.orderNumber}</strong> as
                   the <strong>reference</strong> (the narration or note field in
-                  your bank app), so we can find your payment.
+                  your bank app), so we can find your payment. Delivery is not
+                  included: you pay the rider when your order arrives.
                 </p>
 
                 <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10 text-sm">
@@ -180,7 +176,9 @@ async function OrderDetails({ params }: OrderConfirmationProps) {
                 <p className="font-medium">We confirm and deliver</p>
                 <p className="mt-1 text-sm text-ink/80">
                   We confirm your order once we see your payment, then we
-                  arrange your delivery.
+                  arrange your delivery. You pay the delivery fee to the rider
+                  when your order arrives. Orders that are not paid within 7
+                  days are cancelled.
                 </p>
               </div>
             </li>
@@ -222,7 +220,7 @@ async function OrderDetails({ params }: OrderConfirmationProps) {
             </div>
             <div className="flex justify-between">
               <dt className="text-cream/75">Delivery</dt>
-              <dd>{formatNaira(order.deliveryFee)}</dd>
+              <dd>Paid to the rider</dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-cream/15 pt-3">
               <dt className="font-medium">Total</dt>

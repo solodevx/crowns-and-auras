@@ -6,10 +6,10 @@ export type DeliveryZone = {
 
 // PLACEHOLDER zones and fees: guessed, to be replaced with the client's real ones.
 export const deliveryZones: DeliveryZone[] = [
-  { id: "island", name: "Lagos Island (Ikoyi, Victoria Island)", fee: 3000 },
-  { id: "lekki-ajah", name: "Lekki / Ajah", fee: 4000 },
-  { id: "mainland", name: "Lagos Mainland (Yaba, Surulere, Ikeja)", fee: 3500 },
-  { id: "outskirts", name: "Outskirts (Ikorodu, Badagry, Epe)", fee: 5000 },
+  { id: "island", name: "Lagos Island (Ikoyi, Victoria Island)", fee: 0 },
+  { id: "lekki-ajah", name: "Lekki / Ajah", fee: 0 },
+  { id: "mainland", name: "Lagos Mainland (Yaba, Surulere, Ikeja)", fee: 0 },
+  { id: "outskirts", name: "Outskirts (Ikorodu, Badagry, Epe)", fee: 0 },
 ];
 
 export function getDeliveryZone(zoneId: string): DeliveryZone | undefined {

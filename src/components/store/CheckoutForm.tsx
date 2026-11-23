@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Landmark } from "lucide-react";
 import { createOrder } from "@/app/(store)/checkout/actions";
-import { deliveryZones, getDeliveryZone } from "@/config/delivery-zones";
+import { deliveryZones } from "@/config/delivery-zones";
 import { completeOrder, useCartItems, usePlacedOrder } from "@/lib/cart-store";
 import { formatNaira } from "@/lib/format";
 import { optimizedImageUrl } from "@/lib/image-url";
@@ -214,8 +214,6 @@ export default function CheckoutForm() {
       "aria-describedby": errors[name] ? `${name}-error` : undefined,
     };
   }
-
-  const selectedZone = getDeliveryZone(values.zoneId);
   // Items that can't be ordered are left out of the totals
   const totals = calculateOrderTotals(orderable, values.zoneId);
 
@@ -333,7 +331,7 @@ export default function CheckoutForm() {
                 <option value="">Choose your area</option>
                 {deliveryZones.map((zone) => (
                   <option key={zone.id} value={zone.id}>
-                    {zone.name} - {formatNaira(zone.fee)}
+                    {zone.name}
                   </option>
                 ))}
               </select>
@@ -404,9 +402,7 @@ export default function CheckoutForm() {
           <div className="flex justify-between">
             <dt className="text-cream/75">Delivery</dt>
             <dd>
-              {selectedZone
-                ? formatNaira(totals.deliveryFee)
-                : "Choose your area"}
+              Paid to the rider on arrival
             </dd>
           </div>
           <div className="flex items-baseline justify-between border-t border-cream/15 pt-3">
