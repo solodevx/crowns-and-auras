@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Landmark } from "lucide-react";
 import { createOrder } from "@/app/(store)/checkout/actions";
-import { deliveryZones } from "@/config/delivery-zones";
+import { DEFAULT_DELIVERY_ZONE_ID } from "@/config/delivery-zones";
 import { completeOrder, useCartItems, usePlacedOrder } from "@/lib/cart-store";
 import { formatNaira } from "@/lib/format";
 import { optimizedImageUrl } from "@/lib/image-url";
@@ -24,12 +24,13 @@ type FormValues = {
 
 type FieldErrors = Partial<Record<keyof CheckoutInput, string>>;
 
+// Delivery is within Lagos only, so every order uses the one zone
 const emptyValues: FormValues = {
   name: "",
   phone: "",
   email: "",
   address: "",
-  zoneId: "",
+  zoneId: DEFAULT_DELIVERY_ZONE_ID,
   notes: "",
 };
 
@@ -214,6 +215,7 @@ export default function CheckoutForm() {
       "aria-describedby": errors[name] ? `${name}-error` : undefined,
     };
   }
+
   // Items that can't be ordered are left out of the totals
   const totals = calculateOrderTotals(orderable, values.zoneId);
 
@@ -317,24 +319,18 @@ export default function CheckoutForm() {
             Delivery
           </h2>
           <div className="mt-6 space-y-5">
-            <Field id="address" label="Delivery address" error={errors.address}>
+            <Field
+              id="address"
+              label="Delivery address"
+              hint="We deliver within Lagos. You pay the delivery fee to the rider when your order arrives."
+              error={errors.address}
+            >
               <textarea
                 {...fieldProps("address")}
                 rows={3}
                 autoComplete="street-address"
                 className={textareaClassName}
               />
-            </Field>
-
-            <Field id="zoneId" label="Delivery area" error={errors.zoneId}>
-              <select {...fieldProps("zoneId")} className={inputClassName}>
-                <option value="">Choose your area</option>
-                {deliveryZones.map((zone) => (
-                  <option key={zone.id} value={zone.id}>
-                    {zone.name}
-                  </option>
-                ))}
-              </select>
             </Field>
 
             <Field
@@ -401,9 +397,7 @@ export default function CheckoutForm() {
           </div>
           <div className="flex justify-between">
             <dt className="text-cream/75">Delivery</dt>
-            <dd>
-              Paid to the rider on arrival
-            </dd>
+            <dd>Paid to the rider on arrival</dd>
           </div>
           <div className="flex items-baseline justify-between border-t border-cream/15 pt-3">
             <dt className="font-medium">Total</dt>
