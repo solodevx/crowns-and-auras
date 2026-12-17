@@ -22,7 +22,7 @@ export default function Hero() {
       style={{
         // Drop your picture at public/images/hero.jpg. Until then the purple gradient shows.
         backgroundImage:
-          "url(/images/hero.jpg), linear-gradient(115deg, color-mix(in srgb, var(--color-ink) 82%, black) 0%, var(--color-ink) 45%, color-mix(in srgb, var(--color-accent) 70%, var(--color-gold)) 135%)",
+          "url(/images/hero/hero.jpg), linear-gradient(115deg, color-mix(in srgb, var(--color-ink) 82%, black) 0%, var(--color-ink) 45%, color-mix(in srgb, var(--color-accent) 70%, var(--color-gold)) 135%)",
         backgroundSize: "cover",
         backgroundPosition: "center right",
       }}
